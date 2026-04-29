@@ -1,0 +1,266 @@
+// Image Slider Admin Styles
+@import 'variables';
+
+.image-slider-admin-wrap {
+    max-width: 1200px;
+    padding: 20px;
+
+    h1 {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+}
+
+.image-slider-header-actions {
+    margin-bottom: 20px;
+}
+
+// Galleries Table
+.image-slider-galleries-table {
+    background: $white;
+    border-radius: $radius-md;
+    box-shadow: $shadow-sm;
+
+    th {
+        font-weight: 600;
+    }
+
+    .image-slider-shortcode {
+        display: block;
+        margin: 5px 0;
+        font-size: 12px;
+    }
+}
+
+// New Gallery Form
+.image-slider-new-gallery-form {
+    background: $white;
+    padding: $spacing-lg;
+    border-radius: $radius-md;
+    box-shadow: $shadow-sm;
+    max-width: 600px;
+
+    label {
+        font-weight: 600;
+    }
+
+    input[type="text"] {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+// Edit Gallery Layout
+.image-slider-edit-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: $spacing-lg;
+    margin-top: $spacing-lg;
+
+    @media (max-width: 1024px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.image-slider-main-column {
+    background: $white;
+    padding: $spacing-lg;
+    border-radius: $radius-md;
+    box-shadow: $shadow-sm;
+}
+
+.image-slider-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+}
+
+.image-slider-sidebar-section {
+    background: $white;
+    padding: $spacing-lg;
+    border-radius: $radius-md;
+    box-shadow: $shadow-sm;
+
+    h3 {
+        margin-top: 0;
+        margin-bottom: $spacing-md;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    label {
+        display: block;
+        margin-bottom: $spacing-xs;
+        font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+        width: 100%;
+        margin-bottom: $spacing-md;
+    }
+}
+
+// Dropzone
+.image-slider-dropzone {
+    border: 2px dashed $border-color;
+    border-radius: $radius-md;
+    padding: $spacing-xl;
+    text-align: center;
+    cursor: pointer;
+    transition: all $transition-normal;
+    background: #fafafa;
+
+    &:hover,
+    &.drag-over {
+        border-color: $primary-color;
+        background: rgba($primary-color, 0.05);
+    }
+
+    .dashicons {
+        font-size: 48px;
+        width: 48px;
+        height: 48px;
+        color: $text-muted;
+    }
+
+    p {
+        margin: $spacing-sm 0;
+        color: $text-muted;
+    }
+
+    .image-slider-file-restrictions {
+        font-size: 12px;
+    }
+}
+
+// Upload Progress
+.image-slider-upload-progress {
+    margin-top: $spacing-md;
+
+    .image-slider-progress-bar {
+        height: 8px;
+        background: $bg-color;
+        border-radius: $radius-sm;
+        overflow: hidden;
+    }
+
+    .image-slider-progress-fill {
+        height: 100%;
+        background: $primary-color;
+        transition: width $transition-fast;
+        width: 0%;
+    }
+
+    .image-slider-progress-text {
+        text-align: center;
+        margin-top: $spacing-sm;
+        font-size: 14px;
+        color: $text-muted;
+    }
+}
+
+// Images Grid
+.image-slider-images-section {
+    margin-top: $spacing-xl;
+
+    h2 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: $spacing-md;
+    }
+}
+
+.image-slider-images-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: $spacing-md;
+}
+
+.image-slider-image-item {
+    position: relative;
+    background: $white;
+    border: 1px solid $border-color;
+    border-radius: $radius-md;
+    overflow: hidden;
+    transition: all $transition-normal;
+    cursor: grab;
+
+    &:hover {
+        box-shadow: $shadow-md;
+    }
+
+    &.dragging {
+        opacity: 0.5;
+        cursor: grabbing;
+    }
+
+    &.image-slider-sortable-ghost {
+        opacity: 0.3;
+    }
+}
+
+.image-slider-image-preview {
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: $bg-color;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.image-slider-image-info {
+    padding: $spacing-sm;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+}
+
+.image-slider-image-name {
+    font-size: 12px;
+    color: $text-muted;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.image-slider-drag-handle {
+    position: absolute;
+    top: $spacing-xs;
+    right: $spacing-xs;
+    background: rgba(0, 0, 0, 0.5);
+    color: $white;
+    border-radius: $radius-sm;
+    padding: $spacing-xs;
+    cursor: grab;
+    opacity: 0;
+    transition: opacity $transition-fast;
+
+    .image-slider-image-item:hover & {
+        opacity: 1;
+    }
+}
+
+.image-slider-no-images,
+.image-slider-no-galleries {
+    text-align: center;
+    padding: $spacing-xl;
+    color: $text-muted;
+    background: $white;
+    border-radius: $radius-md;
+
+    h2 {
+        color: $text-color;
+    }
+}
+
+// Button block
+.button-block {
+    display: block;
+    width: 100%;
+    text-align: center;
+}

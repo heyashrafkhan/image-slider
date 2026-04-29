@@ -1,0 +1,71 @@
+/* Image Slider Frontend Styles */
+.image-slider-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    background: #000;
+    outline: none;
+}
+.image-slider-container:focus {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}
+.image-slider-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+.image-slider-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 500ms ease-in-out;
+    z-index: 1;
+}
+.image-slider-slide.active {
+    opacity: 1;
+    z-index: 2;
+}
+.image-slider-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.image-slider-indicators {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+.image-slider-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 300ms ease;
+    border: none;
+    padding: 0;
+}
+.image-slider-indicator:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+.image-slider-indicator.active {
+    background: #ffffff;
+    transform: scale(1.2);
+}
+.image-slider-error {
+    padding: 20px;
+    background: rgba(214, 54, 56, 0.1);
+    border: 1px solid #d63638;
+    border-radius: 8px;
+    color: #d63638;
+    text-align: center;
+}
